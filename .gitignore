@@ -1,0 +1,16 @@
+# Arbeitsordner (enthalten echte Einsatzdaten)
+Eingang/
+Ausgang/
+Archiv/
+
+# Exportdateien (enthalten echte Einsatzdaten)
+*.xml
+
+# Fertiges Paket zum Weitergeben (wird mit ZipErstellen.ps1 erzeugt)
+*.zip
+
+# Ausnahme: Beispieldateien mit erfundenen Daten
+!Beispiel/*.xml
+
+# Ausnahme: Vorlage für das alte Format (enthält keine Daten)
+!/Vorlage.xml

@@ -1,0 +1,9 @@
+# Zeilenenden festlegen, damit die Dateien auf jedem Rechner gleich ankommen
+
+# XML und Skript unverändert lassen (das erwartete Beispiel muss byte-genau passen)
+*.xml -text
+*.ps1 -text
+
+# Starter und Anleitung mit Windows-Zeilenenden
+*.bat text eol=crlf
+*.txt text eol=crlf

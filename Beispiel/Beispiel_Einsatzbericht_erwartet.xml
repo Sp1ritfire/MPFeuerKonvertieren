@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ILSBY_ESBER>
+        <LIST_G_EINSATZ>
+            <G_EINSATZ>
+                <EINSATZSTICHWORT>#T0000#Beispiel#Baum auf Straße</EINSATZSTICHWORT>
+                <PLZ>00000</PLZ>
+                <ORTSTEIL>Musterstadt - Musterstadt</ORTSTEIL>
+                <STRASSE>Musterstraße 1</STRASSE>
+                <OBJEKT></OBJEKT>
+                <MANDANT>FF Musterstadt</MANDANT>
+                <NUMMER>T 0.0 000101 0001</NUMMER>
+                <EN_NUMMER>0000000001</EN_NUMMER>
+                <DATUM>01.01.2000 10:00:00</DATUM>
+                <EINSATZORT>Musterstadt</EINSATZORT>
+                <EINSATZART_NAME>Technische Hilfe</EINSATZART_NAME>
+                <LIST_G_EN_UNTERSCHRIFT>
+                    <G_EN_UNTERSCHRIFT>
+                        <U1_Berichtersteller>Mustermann, Max</U1_Berichtersteller>
+                        <DATUM1_Berichtersteller>01.01.2000</DATUM1_Berichtersteller>
+                        <U2_Kommandant_Wachleiter>Musterfrau, Erika</U2_Kommandant_Wachleiter>
+                        <DATUM2_Kommandant_Wachleiter>02.01.2000</DATUM2_Kommandant_Wachleiter>
+                        <U3_Fuehrungsdienst></U3_Fuehrungsdienst>
+                        <DATUM3_Fuehrungsdienst></DATUM3_Fuehrungsdienst>
+                        <U4_Verrechnung></U4_Verrechnung>
+                        <DATUM4_Verrechnung></DATUM4_Verrechnung>
+                    </G_EN_UNTERSCHRIFT>
+                </LIST_G_EN_UNTERSCHRIFT>
+                <LIST_G_ALLGEMEINES>
+                    <G_ALLGEMEINES>
+                        <AL_SCHADENSEREIGNIS_BEZ>00.00. - Beispiel-Schadensereignis</AL_SCHADENSEREIGNIS_BEZ>
+                        <AL_OERTLICH_ZUSTAENDIG>J</AL_OERTLICH_ZUSTAENDIG>
+                        <AL_MIT_SONDERSIGNAL>N</AL_MIT_SONDERSIGNAL>
+                        <EINSATZ_ID>10000000001</EINSATZ_ID>
+                        <AL_EINSATZLEITER_NAME>Mustermann</AL_EINSATZLEITER_NAME>
+                        <AL_EINSATZLEITER_FUNKTION>00.00. - Beispiel-Funktion</AL_EINSATZLEITER_FUNKTION>
+                        <AL_EART_BEZ>00.00. - Beispiel-Schadensereignis</AL_EART_BEZ>
+                        <AL_SCHLAGWORT>#T0000#Beispiel#Baum auf Straße</AL_SCHLAGWORT>
+                        <AL_EINSATZSTICHWORT>THL BEISPIEL</AL_EINSATZSTICHWORT>
+                        <AL_ABSCHLUSSWORT></AL_ABSCHLUSSWORT>
+                        <AL_MODULE></AL_MODULE>
+                        <AL_EINSATZBEGINN>01.01.2000 10:00:00</AL_EINSATZBEGINN>
+                        <AL_EINSATZENDE>01.01.2000 10:30:00</AL_EINSATZENDE>
+                        <AL_DAUER>0,50</AL_DAUER>
+                    </G_ALLGEMEINES>
+                </LIST_G_ALLGEMEINES>
+                <LIST_G_ANWESENDE_STELLEN_STK>
+                    <G_ANWESENDE_STELLEN_STK>
+                        <AS_BEZ>00.00. - Beispiel-Stelle</AS_BEZ>
+                    </G_ANWESENDE_STELLEN_STK>
+                </LIST_G_ANWESENDE_STELLEN_STK>
+                <LIST_G_ADRESSEN/>
+                <LIST_G_EINSATZORT>
+                    <G_EINSATZORT>
+                        <EO_MELDER_TYP_BEZ></EO_MELDER_TYP_BEZ>
+                        <EO_OBJEKT_BEZ></EO_OBJEKT_BEZ>
+                        <EO_EINSATZSTELLE></EO_EINSATZSTELLE>
+                        <EO_STRASSE>Musterstraße</EO_STRASSE>
+                        <EO_HAUSNR>1</EO_HAUSNR>
+                        <EO_HAUSNRKZ></EO_HAUSNRKZ>
+                        <EO_STAAT></EO_STAAT>
+                        <EO_LANDKREIS>Musterkreis</EO_LANDKREIS>
+                        <EO_PLZ>00000 Musterstadt</EO_PLZ>
+                        <EO_ORT>00000 Musterstadt</EO_ORT>
+                        <EO_MELDERNUMMER_UE></EO_MELDERNUMMER_UE>
+                        <EO_ORTSTEIL>Musterstadt - Musterstadt</EO_ORTSTEIL>
+                        <EO_TATSAECHLICH></EO_TATSAECHLICH>
+                        <EO_MELDER_GRUPPE></EO_MELDER_GRUPPE>
+                        <EO_MELDER_NUMMER></EO_MELDER_NUMMER>
+                    </G_EINSATZORT>
+                </LIST_G_EINSATZORT>
+                <LIST_G_BEMERKUNG/>
+                <LIST_G_BRANDUMFANG/>
+                <LIST_G_BET_ORG_DET/>
+            </G_EINSATZ>
+        </LIST_G_EINSATZ>
+        <LIST_G_LOESCHWASSERENTNAHME_STK/>
+        <LIST_G_EINGESETZTE_GERAETE_Z_STK/>
+        <LIST_G_EINGESETZTES_PERSONAL_STK>
+            <G_EINGESETZTES_PERSONAL_STK>
+                <EP_KURZBEZ>00.00.</EP_KURZBEZ>
+                <EP_NAME>Beispiel-Personal</EP_NAME>
+                <EP_EXTERNE_ID></EP_EXTERNE_ID>
+                <EP_DAUER_HH>0</EP_DAUER_HH>
+                <EP_DAUER_MI>30</EP_DAUER_MI>
+                <EP_VERRECHENBARE_DAUER_HH></EP_VERRECHENBARE_DAUER_HH>
+                <EP_VERRECHENBARE_DAUER_MI></EP_VERRECHENBARE_DAUER_MI>
+                <LIST_G_EINGES_PERSONAL>
+                    <G_EINGES_PERSONAL>
+                        <EP_ANZAHL>6</EP_ANZAHL>
+                    </G_EINGES_PERSONAL>
+                </LIST_G_EINGES_PERSONAL>
+                <EP_DAUER_IN_MIN>30</EP_DAUER_IN_MIN>
+                <EP_GES_DAUER_IN_MIN>180</EP_GES_DAUER_IN_MIN>
+            </G_EINGESETZTES_PERSONAL_STK>
+        </LIST_G_EINGESETZTES_PERSONAL_STK>
+        <LIST_G_EIGENE_PERSONENSCHAEDEN_STK/>
+        <LIST_G_PERSONENRETTUNG_STK/>
+        <LIST_G_EINGESETZTES_MATERIAL_Z_STK/>
+        <LIST_G_EINGESETZTE_FAHRZEUGE_STK>
+            <G_EINGESETZTE_FAHRZEUGE_STK>
+                <EF_NAME>Beispiel-Fahrzeug</EF_NAME>
+                <EF_KURZBEZ>00.00.</EF_KURZBEZ>
+                <EF_EXTERNE_ID></EF_EXTERNE_ID>
+                <LIST_G_EINGES_FAHRZEUGE>
+                    <G_EINGES_FAHRZEUGE>
+                        <EF_EM_NAME>Beispiel-Fahrzeug</EF_EM_NAME>
+                        <EF_EM_FUNKRUFNAME>Florian Musterstadt 00/1</EF_EM_FUNKRUFNAME>
+                        <EF_EM_AMTL_KENNZ>XX - X 0000</EF_EM_AMTL_KENNZ>
+                        <EF_ZEIT_AB_WACHE>01.01.2000 10:03:00</EF_ZEIT_AB_WACHE>
+                        <EF_ZEIT_ALARMIERT>01.01.2000 10:00:30</EF_ZEIT_ALARMIERT>
+                        <EF_ZEIT_AN_EINSATZORT>01.01.2000 10:08:00</EF_ZEIT_AN_EINSATZORT>
+                        <EF_ZEIT_AB_EINSATZORT>01.01.2000 10:24:00</EF_ZEIT_AB_EINSATZORT>
+                        <EF_ZEIT_AN_WACHE>01.01.2000 10:30:00</EF_ZEIT_AN_WACHE>
+                        <EF_ZEIT_AB_ZO></EF_ZEIT_AB_ZO>
+                        <EF_ZEIT_AN_ZIELORT></EF_ZEIT_AN_ZIELORT>
+                        <EF_KM></EF_KM>
+                        <EF_DAUER_HH>0</EF_DAUER_HH>
+                        <EF_DAUER_MI>27</EF_DAUER_MI>
+                        <EF_VERRECHENBARE_DAUER_HH>0</EF_VERRECHENBARE_DAUER_HH>
+                        <EF_VERRECHENBARE_DAUER_MI>27</EF_VERRECHENBARE_DAUER_MI>
+                    </G_EINGES_FAHRZEUGE>
+                </LIST_G_EINGES_FAHRZEUGE>
+            </G_EINGESETZTE_FAHRZEUGE_STK>
+        </LIST_G_EINGESETZTE_FAHRZEUGE_STK>
+        <LIST_G_HELFERSTUNDEN/>
+    </ILSBY_ESBER>

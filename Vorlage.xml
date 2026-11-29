@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--
+  Vorlage für das alte Format.
+
+  Nach der Konvertierung wird jedes Ergebnis mit dieser Datei verglichen:
+  Steht im Ergebnis ein Element, das es hier nicht gibt, erscheint eine
+  gelbe Warnung (z. B. bei einem falsch geschriebenen Feldnamen).
+
+  - Geprüft werden nur die Namen der Elemente, nicht die Inhalte.
+  - Fehlt im Ergebnis ein Element von hier, wird das NICHT gemeldet.
+  - Wiederholungen im Ergebnis sind erlaubt (z. B. mehrere Fahrzeuge).
+  - Steht ein Element hier ohne Unterelemente (z. B. LIST_G_BEMERKUNG),
+    wird sein Inhalt im Ergebnis nicht geprüft. Das gilt für alle
+    Abschnitte, deren Aufbau noch nicht bekannt ist.
+
+  Erscheint die Warnung für ein Element, das richtig ist, wird es hier an
+  der passenden Stelle ergänzt. Am Skript muss dafür nichts geändert werden.
+-->
+<ILSBY_ESBER>
+    <LIST_G_EINSATZ>
+        <G_EINSATZ>
+            <EINSATZSTICHWORT/>
+            <PLZ/>
+            <ORTSTEIL/>
+            <STRASSE/>
+            <OBJEKT/>
+            <MANDANT/>
+            <NUMMER/>
+            <EN_NUMMER/>
+            <DATUM/>
+            <EINSATZORT/>
+            <EINSATZART_NAME/>
+            <LIST_G_EN_UNTERSCHRIFT>
+                <G_EN_UNTERSCHRIFT>
+                    <U1_Berichtersteller/>
+                    <DATUM1_Berichtersteller/>
+                    <U2_Kommandant_Wachleiter/>
+                    <DATUM2_Kommandant_Wachleiter/>
+                    <U3_Fuehrungsdienst/>
+                    <DATUM3_Fuehrungsdienst/>
+                    <U4_Verrechnung/>
+                    <DATUM4_Verrechnung/>
+                </G_EN_UNTERSCHRIFT>
+            </LIST_G_EN_UNTERSCHRIFT>
+            <LIST_G_ALLGEMEINES>
+                <G_ALLGEMEINES>
+                    <AL_SCHADENSEREIGNIS_BEZ/>
+                    <AL_OERTLICH_ZUSTAENDIG/>
+                    <AL_MIT_SONDERSIGNAL/>
+                    <EINSATZ_ID/>
+                    <AL_EINSATZLEITER_NAME/>
+                    <AL_EINSATZLEITER_FUNKTION/>
+                    <AL_EART_BEZ/>
+                    <AL_SCHLAGWORT/>
+                    <AL_EINSATZSTICHWORT/>
+                    <AL_ABSCHLUSSWORT/>
+                    <AL_MODULE/>
+                    <AL_EINSATZBEGINN/>
+                    <AL_EINSATZENDE/>
+                    <AL_DAUER/>
+                </G_ALLGEMEINES>
+            </LIST_G_ALLGEMEINES>
+            <LIST_G_ANWESENDE_STELLEN_STK>
+                <G_ANWESENDE_STELLEN_STK>
+                    <AS_BEZ/>
+                </G_ANWESENDE_STELLEN_STK>
+            </LIST_G_ANWESENDE_STELLEN_STK>
+            <LIST_G_ADRESSEN/>
+            <LIST_G_EINSATZORT>
+                <G_EINSATZORT>
+                    <EO_MELDER_TYP_BEZ/>
+                    <EO_OBJEKT_BEZ/>
+                    <EO_EINSATZSTELLE/>
+                    <EO_STRASSE/>
+                    <EO_HAUSNR/>
+                    <EO_HAUSNRKZ/>
+                    <EO_STAAT/>
+                    <EO_LANDKREIS/>
+                    <EO_PLZ/>
+                    <EO_ORT/>
+                    <EO_MELDERNUMMER_UE/>
+                    <EO_ORTSTEIL/>
+                    <EO_TATSAECHLICH/>
+                    <EO_MELDER_GRUPPE/>
+                    <EO_MELDER_NUMMER/>
+                </G_EINSATZORT>
+            </LIST_G_EINSATZORT>
+            <LIST_G_BEMERKUNG/>
+            <LIST_G_BRANDUMFANG/>
+            <LIST_G_BET_ORG_DET/>
+        </G_EINSATZ>
+    </LIST_G_EINSATZ>
+    <LIST_G_LOESCHWASSERENTNAHME_STK/>
+    <LIST_G_EINGESETZTE_GERAETE_Z_STK/>
+    <LIST_G_EINGESETZTES_PERSONAL_STK>
+        <G_EINGESETZTES_PERSONAL_STK>
+            <EP_KURZBEZ/>
+            <EP_NAME/>
+            <EP_EXTERNE_ID/>
+            <EP_DAUER_HH/>
+            <EP_DAUER_MI/>
+            <EP_VERRECHENBARE_DAUER_HH/>
+            <EP_VERRECHENBARE_DAUER_MI/>
+            <LIST_G_EINGES_PERSONAL>
+                <G_EINGES_PERSONAL>
+                    <EP_ANZAHL/>
+                </G_EINGES_PERSONAL>
+            </LIST_G_EINGES_PERSONAL>
+            <EP_DAUER_IN_MIN/>
+            <EP_GES_DAUER_IN_MIN/>
+        </G_EINGESETZTES_PERSONAL_STK>
+    </LIST_G_EINGESETZTES_PERSONAL_STK>
+    <LIST_G_EIGENE_PERSONENSCHAEDEN_STK/>
+    <LIST_G_PERSONENRETTUNG_STK>
+        <G_PERSONENRETTUNG_STK>
+            <PR_KURZBEZ/>
+            <PR_BEZ/>
+            <LIST_G_PERSONENRETTUNG>
+                <G_PERSONENRETTUNG>
+                    <PR_ANZAHL/>
+                </G_PERSONENRETTUNG>
+            </LIST_G_PERSONENRETTUNG>
+        </G_PERSONENRETTUNG_STK>
+    </LIST_G_PERSONENRETTUNG_STK>
+    <LIST_G_EINGESETZTES_MATERIAL_Z_STK/>
+    <LIST_G_EINGESETZTE_FAHRZEUGE_STK>
+        <G_EINGESETZTE_FAHRZEUGE_STK>
+            <EF_NAME/>
+            <EF_KURZBEZ/>
+            <EF_EXTERNE_ID/>
+            <LIST_G_EINGES_FAHRZEUGE>
+                <G_EINGES_FAHRZEUGE>
+                    <EF_EM_NAME/>
+                    <EF_EM_FUNKRUFNAME/>
+                    <EF_EM_AMTL_KENNZ/>
+                    <EF_ZEIT_AB_WACHE/>
+                    <EF_ZEIT_ALARMIERT/>
+                    <EF_ZEIT_AN_EINSATZORT/>
+                    <EF_ZEIT_AB_EINSATZORT/>
+                    <EF_ZEIT_AN_WACHE/>
+                    <EF_ZEIT_AB_ZO/>
+                    <EF_ZEIT_AN_ZIELORT/>
+                    <EF_KM/>
+                    <EF_DAUER_HH/>
+                    <EF_DAUER_MI/>
+                    <EF_VERRECHENBARE_DAUER_HH/>
+                    <EF_VERRECHENBARE_DAUER_MI/>
+                </G_EINGES_FAHRZEUGE>
+            </LIST_G_EINGES_FAHRZEUGE>
+        </G_EINGESETZTE_FAHRZEUGE_STK>
+    </LIST_G_EINGESETZTE_FAHRZEUGE_STK>
+    <LIST_G_HELFERSTUNDEN/>
+</ILSBY_ESBER>

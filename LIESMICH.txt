@@ -1,0 +1,122 @@
+Einsatzbericht konvertieren
+===========================
+
+Der XML-Export der Einsatzberichte hat ein neues Format bekommen, das sich
+nicht mehr in MP-FEUER importieren lässt. Dieses Werkzeug wandelt die Datei
+wieder in das alte Format um.
+
+
+So geht's
+---------
+
+1. Die exportierte XML-Datei in den Ordner "Eingang" legen.
+2. Doppelklick auf "Konvertieren.bat".
+3. Die fertige Datei aus dem Ordner "Ausgang" in MP-FEUER importieren.
+4. Die Datei nach dem Importieren aus dem Ordner "Ausgang" löschen.
+
+Das Original wird dabei automatisch in den Ordner "Archiv" verschoben und
+bleibt dort unverändert erhalten.
+
+Schritt 4 sorgt dafür, dass in "Ausgang" keine alten Dateien liegen bleiben
+und später versehentlich noch einmal importiert werden. Liegen dort noch
+ältere Dateien, steht am Ende ein gelber Hinweis im Fenster.
+
+
+Die Ordner
+----------
+
+Eingang   Hier kommen die exportierten Dateien hinein.
+Ausgang   Hier liegen die konvertierten Dateien zum Importieren.
+Archiv    Hier landen die Originale nach der Konvertierung.
+
+Fehlt ein Ordner, wird er beim ersten Start automatisch angelegt.
+
+
+Gut zu wissen
+-------------
+
+- Es können mehrere Dateien auf einmal im Ordner "Eingang" liegen.
+- Die konvertierte Datei heißt genauso wie das Original.
+- Liegt in "Ausgang" schon eine Datei mit diesem Namen, wird sie nicht
+  überschrieben. Die neue Datei bekommt Datum und Uhrzeit an den Namen
+  angehängt, und im Fenster steht ein gelber Hinweis.
+- Liegt in "Ausgang" schon genau dieselbe Datei (gleicher Name, gleicher
+  Inhalt), wird sie nicht noch einmal geschrieben. Auch dazu steht ein
+  gelber Hinweis im Fenster.
+- Wird eine Datei eingelegt, deren Name schon im Archiv liegt, erscheint
+  der Hinweis, dass sie schon einmal konvertiert wurde. Das Original
+  bekommt im Archiv dann ebenfalls Datum und Uhrzeit an den Namen.
+- Wichtige gelbe Hinweise zu einer neu geschriebenen Datei, zum Beispiel
+  ein angehängtes Datum, stehen am Ende noch einmal.
+- Jedes Ergebnis wird mit der Datei "Vorlage.xml" verglichen. Steht im
+  Ergebnis ein Feld, das es in der Vorlage nicht gibt (zum Beispiel ein
+  falsch geschriebener Feldname), erscheint ein gelber Hinweis mit dem
+  Namen. Die Datei wird trotzdem geschrieben. Geprüft werden nur die
+  Namen der Felder, nicht die Inhalte. Fehlende Felder werden nicht
+  gemeldet.
+- Enthält ein Export mehrere Einsatzberichte, entsteht je Bericht eine
+  eigene Datei (mit "_Bericht1", "_Bericht2" usw. am Ende des Namens).
+- Eine Datei, die schon im alten Format ist, wird unverändert übernommen.
+- Bei einem Fehler bleibt die Datei im Ordner "Eingang" liegen, und im
+  Fenster steht in Rot, was nicht geklappt hat.
+- Es muss nichts installiert werden. Benötigt wird nur Windows.
+
+
+Was wird geändert?
+------------------
+
+- Die äußere Klammer "LIST_ILSBY_ESBER" wird entfernt.
+- Der Abschnitt "LIST_G_DOKUMENTATION_EINSATZLEITUNG" wird entfernt.
+- Die Felder "AL_EINHEITSFUEHRER_NAME" und "AL_EINHEITSFUEHRER_FUNKTION"
+  werden in "AL_EINSATZLEITER_NAME" und "AL_EINSATZLEITER_FUNKTION"
+  umbenannt.
+
+Alle anderen Inhalte bleiben unverändert.
+
+
+Ausprobieren
+------------
+
+Im Ordner "Beispiel" liegt ein Einsatzbericht mit erfundenen Daten:
+
+Beispiel_Einsatzbericht_neu.xml        Export im neuen Format
+Beispiel_Einsatzbericht_erwartet.xml   So muss das Ergebnis aussehen
+
+Zum Testen eine Kopie von "Beispiel_Einsatzbericht_neu.xml" in den Ordner
+"Eingang" legen und "Konvertieren.bat" starten. Die Datei im Ordner
+"Ausgang" muss denselben Inhalt haben wie die erwartete Datei.
+
+Bitte immer eine Kopie verwenden, da die Datei aus "Eingang" ins Archiv
+verschoben wird. Nach dem Ausprobieren die Beispieldatei wieder aus
+"Ausgang" und "Archiv" löschen, damit sie nicht versehentlich importiert
+wird.
+
+
+Wenn es nicht startet
+---------------------
+
+Sicherheitsabfrage von Windows
+  Erscheint beim Doppelklick "Der Computer wurde durch Windows
+  geschützt", auf "Weitere Informationen" und dann auf "Trotzdem
+  ausführen" klicken.
+
+  Die Abfrage lässt sich vermeiden: VOR dem Entpacken mit der rechten
+  Maustaste auf die ZIP-Datei klicken, "Eigenschaften" wählen, unten den
+  Haken bei "Zulassen" setzen und mit OK bestätigen. Erst dann entpacken.
+
+Rote Meldung, dass das Skript nicht ausgeführt werden darf
+  Bitte die IT kontaktieren. Auf dem Rechner ist das Ausführen von
+  Skripten gesperrt, und "Konvertieren.ps1" muss dort freigegeben werden.
+
+Meldung vom Virenschutz
+  Bitte ebenfalls die IT kontaktieren.
+
+
+Fragen oder Probleme
+--------------------
+
+Bei Fragen oder Problemen gerne melden bei:
+m.rubenbauer@feuerwehr-oberhaching.de
+
+Die neueste Version gibt es hier:
+https://github.com/Sp1ritfire/MPFeuerKonvertieren/releases/latest
