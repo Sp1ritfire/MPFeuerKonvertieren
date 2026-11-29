@@ -1,7 +1,12 @@
 # Arbeitsordner (enthalten echte Einsatzdaten)
-Eingang/
-Ausgang/
-Archiv/
+Eingang/*
+Ausgang/*
+Archiv/*
+
+# Ausnahme: leere Platzhalter, damit die drei Ordner nach einem Klon vorhanden sind
+!Eingang/.gitkeep
+!Ausgang/.gitkeep
+!Archiv/.gitkeep
 
 # Exportdateien (enthalten echte Einsatzdaten)
 *.xml

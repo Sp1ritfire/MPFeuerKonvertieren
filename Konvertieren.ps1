@@ -354,7 +354,7 @@ foreach ($Meldung in $Meldungen) {
 }
 
 # Warnen, wenn in "Ausgang" noch Dateien aus früheren Durchläufen liegen
-$Aeltere = @(Get-ChildItem -LiteralPath $Ausgang -File | Where-Object { $Aktuell -notcontains $_.Name })
+$Aeltere = @(Get-ChildItem -LiteralPath $Ausgang -File | Where-Object { $_.Extension -eq '.xml' -and $Aktuell -notcontains $_.Name })
 if ($Aeltere.Count -gt 0 -and $Erfolgreich -gt 0) {
     Write-Host ('ACHTUNG: In "Ausgang" liegen noch ' + $Aeltere.Count + ' ältere Datei(en) aus früheren Durchläufen.') -ForegroundColor Yellow
     Write-Host 'Bitte nur die oben genannten importieren und "Ausgang" danach leeren.' -ForegroundColor Yellow

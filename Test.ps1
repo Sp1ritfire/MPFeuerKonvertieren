@@ -420,6 +420,22 @@ try {
         Assert-Wahr (-not $Ende3.Contains('a.xml')) 'Ohne neue Datei: am Ende steht nichts dazu'
     }
 
+    Invoke-Test 'Platzhalter .gitkeep in den Ordnern stören nicht' {
+        $O = New-Testordner 'platzhalter'
+        foreach ($Unterordner in 'Eingang', 'Ausgang', 'Archiv') {
+            New-Item -ItemType Directory -Force -Path (Join-Path $O $Unterordner) | Out-Null
+            Set-Datei (Join-Path $O ($Unterordner + '\.gitkeep')) ''
+        }
+        Set-Datei (Join-Path $O 'Eingang\a.xml') $Neu
+        $E = Invoke-Konvertierung $O
+        Assert-Gleich $E.Code 0 'Exit-Code ist 0'
+        Assert-Wahr $E.Text.Contains('1 Datei(en) konvertiert, 0 Fehler') 'Nur die XML-Datei wird verarbeitet'
+        Assert-Wahr (-not $E.Text.Contains('liegen noch')) 'Der Platzhalter im Ausgang gilt nicht als ältere Datei'
+        Assert-Gleich (Get-Namen $O 'Eingang') @('.gitkeep') 'Platzhalter bleibt im Eingang'
+        Assert-Gleich (Get-Namen $O 'Ausgang') @('.gitkeep', 'a.xml') 'Platzhalter bleibt im Ausgang'
+        Assert-Gleich (Get-Namen $O 'Archiv') @('.gitkeep', 'a.xml') 'Platzhalter bleibt im Archiv'
+    }
+
     Invoke-Test 'Warnung vor älteren Dateien im Ausgang' {
         $O = New-Testordner 'aeltere'
         Set-Datei (Join-Path $O 'Eingang\gestern.xml') $Neu
