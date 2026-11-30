@@ -263,6 +263,7 @@ try {
         $E = Invoke-Konvertierung $O
         Assert-Gleich $E.Code 0 'Exit-Code ist 0'
         Assert-Wahr $E.Text.Contains('keine XML-Datei') 'Hinweis wird angezeigt'
+        Assert-Wahr ($E.Text.TrimStart() -match '^=+\s+F E U E R W E H R   O B E R H A C H I N G') 'Die Ausgabe beginnt mit "Feuerwehr Oberhaching"'
         Assert-Wahr (Test-Path -LiteralPath (Join-Path $O 'Ausgang') -PathType Container) 'Ausgang wurde angelegt'
         Assert-Wahr (Test-Path -LiteralPath (Join-Path $O 'Archiv') -PathType Container) 'Archiv wurde angelegt'
         Assert-Gleich (Get-Namen $O 'Ausgang') @() 'Ausgang ist leer'
