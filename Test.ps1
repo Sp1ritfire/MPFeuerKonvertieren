@@ -136,6 +136,8 @@ try {
         Assert-Wahr (-not $Text.Contains('LIST_ILSBY_ESBER')) 'LIST_ILSBY_ESBER kommt nicht mehr vor'
         Assert-Wahr (-not $Text.Contains('DOKUMENTATION_EINSATZLEITUNG')) 'Abschnitt Dokumentation Einsatzleitung ist entfernt'
         Assert-Wahr (-not $Text.Contains('EINHEITSFUEHRER')) 'Feld EINHEITSFUEHRER kommt nicht mehr vor'
+        Assert-Wahr $Text.Contains("`n<ILSBY_ESBER>`n    <LIST_G_EINSATZ>`n        <G_EINSATZ>`n") 'Der Bericht ist eine Stufe nach links gerückt'
+        Assert-Wahr $Text.EndsWith("`n    <LIST_G_HELFERSTUNDEN/>`n</ILSBY_ESBER>`n`n") 'Das Ende steht ganz links, danach folgt eine Leerzeile'
         Assert-Gleich $Xml.SelectSingleNode('//AL_EINSATZLEITER_NAME').InnerText 'Mustermann' 'AL_EINSATZLEITER_NAME enthält den Namen'
         Assert-Gleich $Xml.SelectSingleNode('//AL_EINSATZLEITER_FUNKTION').InnerText '00.00. - Beispiel-Funktion' 'AL_EINSATZLEITER_FUNKTION enthält die Funktion'
         Assert-Gleich $Xml.SelectNodes('//*').Count ((Read-Xml $BeispielNeu).SelectNodes('//*').Count - 8) 'Es fehlen genau 8 Elemente (äußere Klammer und der entfernte Abschnitt)'
@@ -150,12 +152,12 @@ try {
         Assert-Gleich $Bytes[0] 60 'Datei beginnt ohne BOM direkt mit "<"'
         Assert-Wahr $Text.StartsWith($Kopf + "`n<ILSBY_ESBER>") 'Kopfzeile ist unverändert, danach folgt der Bericht'
         Assert-Wahr (-not $Text.Contains("`r")) 'Zeilenenden sind LF'
-        Assert-Wahr $Text.EndsWith("</ILSBY_ESBER>`n") 'Datei endet mit einem Zeilenende'
+        Assert-Wahr $Text.EndsWith("</ILSBY_ESBER>`n`n") 'Datei endet mit einer Leerzeile'
         Assert-Wahr $Text.Contains('<STRASSE>Musterstraße 1</STRASSE>') 'Umlaute und ß bleiben erhalten'
         Assert-Wahr $Text.Contains('<OBJEKT></OBJEKT>') 'Leeres Feld bleibt <X></X>'
         Assert-Wahr $Text.Contains('<LIST_G_ADRESSEN/>') 'Leerer Abschnitt bleibt <X/>'
         Assert-Wahr (-not $Text.Contains(' />')) 'Kein Leerzeichen vor "/>"'
-        Assert-Wahr (-not ($Text -match "\n[ \t]*\n")) 'Keine Leerzeile an der Stelle des entfernten Abschnitts'
+        Assert-Wahr (-not ($Text.TrimEnd() -match "\n[ \t]*\n")) 'Keine Leerzeile an der Stelle des entfernten Abschnitts'
     }
 
     Invoke-Test 'Vorlage: richtige Dateien lösen keine Warnung aus' {

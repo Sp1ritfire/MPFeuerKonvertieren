@@ -77,8 +77,28 @@ function Rename-Feld($Knoten, $NeuerName) {
     $Knoten.ParentNode.ReplaceChild($Neu, $Knoten) | Out-Null
 }
 
+# Rückt einen Einsatzbericht um die Stufe nach links, um die er im neuen Format
+# tiefer steht. Geändert wird nur der Leerraum zwischen den Elementen, nie der
+# Inhalt eines Feldes.
+function Remove-Einrueckung($Bericht) {
+    $Davor = $Bericht.PreviousSibling
+    if ($Davor -eq $null -or $Davor.NodeType -notin @('Whitespace', 'SignificantWhitespace')) {
+        return
+    }
+    $Einzug = $Davor.Value.Substring($Davor.Value.LastIndexOf("`n") + 1)
+    if ($Einzug.Length -eq 0) {
+        return
+    }
+    foreach ($Knoten in @($Bericht.SelectNodes('.//text()'))) {
+        if ($Knoten.NodeType -in @('Whitespace', 'SignificantWhitespace')) {
+            $Knoten.Value = $Knoten.Value.Replace("`n" + $Einzug, "`n")
+        }
+    }
+}
+
 # Bringt einen einzelnen Einsatzbericht in das alte Format und gibt ihn als Text zurück.
 function Convert-Bericht($Bericht, $Kopf) {
+    Remove-Einrueckung $Bericht
     foreach ($Name in $Entfernen) {
         foreach ($Knoten in @($Bericht.SelectNodes(".//$Name"))) {
             Remove-Abschnitt $Knoten
@@ -90,7 +110,8 @@ function Convert-Bericht($Bericht, $Kopf) {
         }
     }
     # Leere Abschnitte wie im Original als <X/> schreiben, nicht als <X />
-    return $Kopf + "`n" + $Bericht.OuterXml.Replace(' />', '/>') + "`n"
+    # Am Ende steht eine Leerzeile, wie in der Datei, die sich importieren lässt
+    return $Kopf + "`n" + $Bericht.OuterXml.Replace(' />', '/>') + "`n`n"
 }
 
 # Liefert einen freien Pfad in einem Ordner. Gibt es den Namen dort schon,
